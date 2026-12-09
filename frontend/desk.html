@@ -1,3 +1,64 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>现场简报编辑台（原编辑台）</title>
+    <link rel="stylesheet" href="./bulletin.css" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="站点导航">
+      <span class="brand">现场简报 · 编辑台</span>
+      <a href="/">返回工作台</a>
+      <a href="./desk.html" aria-current="page">现场简报编辑台（原入口）</a>
+      <a href="./announce.html">综合公告编辑台（新版）</a>
+      <a href="./notice.html">综合公告对外页</a>
+    </nav>
+
+    <main>
+      <h1>现场简报编辑台<span class="sub">原编辑台 · 管理多份本机简报（源稿 A / B）与编辑备注</span></h1>
+      <p class="lede">
+        每份本机简报都有自己的独立公告地址；段落正文与编辑备注保存在本入口。
+        段落是否允许被综合公告复用，在
+        <a href="./announce.html">综合公告编辑台（新版）</a>
+        的「段落复用许可」中逐段管理；撤回许可不影响这里的原版内容，也不影响源稿独立地址。
+      </p>
+
+      <section class="card" aria-labelledby="briefing-list-heading">
+        <h2 id="briefing-list-heading">我的本机简报</h2>
+        <div id="briefing-list" class="briefing-list" data-testid="briefing-list"></div>
+        <button id="new-briefing" type="button" class="btn btn-ghost" data-testid="new-briefing">＋ 新建本机简报</button>
+      </section>
+
+      <section class="card" aria-labelledby="editor-heading">
+        <h2 id="editor-heading">编辑源稿</h2>
+        <label class="field" for="brief-title">
+          简报标题
+          <input id="brief-title" type="text" data-testid="brief-title" autocomplete="off" />
+        </label>
+
+        <div class="field">
+          <span>正文段落（可含 &lt;p&gt; / &lt;strong&gt; / &lt;em&gt; / &lt;br&gt; 获准格式标签）</span>
+          <div id="paragraph-editor" class="paragraph-editor" data-testid="paragraph-editor"></div>
+          <button id="add-paragraph" type="button" class="btn btn-ghost" data-testid="add-paragraph">＋ 新增段落</button>
+        </div>
+
+        <label class="field" for="editor-notes">
+          编辑备注（仅保留在本编辑台原入口，不会进入综合公告或任何对外页面）
+          <textarea id="editor-notes" rows="3" data-testid="editor-notes"></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="save-briefing" type="button" class="btn btn-primary" data-testid="save-briefing">保存源稿</button>
+          <span id="desk-status" class="status" role="status" data-testid="desk-status"></span>
+        </div>
+
+        <h3>本稿渲染预览</h3>
+        <article id="published" class="preview-article" aria-label="已发布简报预览"></article>
+      </section>
+    </main>
+
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>综合公告（对外发布）</title>
+    <link rel="stylesheet" href="./bulletin.css" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="站点导航">
+      <span class="brand">综合公告 · 对外页面</span>
+      <a href="/">返回工作台</a>
+      <a href="./desk.html">现场简报编辑台（原入口）</a>
+      <a href="./announce.html">综合公告编辑台（新版）</a>
+    </nav>
+
+    <main class="public-wrap">
+      <header class="public-header">
+        <div class="kicker">FIELD BULLETIN · 综合公告</div>
+        <h1 id="notice-title" data-testid="notice-title">综合公告</h1>
+        <div class="public-meta" id="notice-meta" data-testid="notice-meta"></div>
+      </header>
+
+      <!-- 对外页面正文：数据来自 /api/announcement 公开响应，仅含仍可复用段落与自写提醒 -->
+      <article id="public-notice" aria-label="综合公告正文" data-testid="public-notice"></article>
+
+      <footer class="public-footer">
+        本页内容由综合公告公开数据实时渲染：复用段落仅在源稿段落仍持有复用许可时出现，
+        并按获准格式呈现、保留来源标记；编辑备注留在原编辑台，不进入本页。
+      </footer>
+    </main>
+
+    <script type="module" src="./notice.js"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>综合公告编辑台（新版 · 段落复用权限）</title>
+    <link rel="stylesheet" href="./bulletin.css" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="站点导航">
+      <span class="brand">综合公告 · 新版编辑台</span>
+      <a href="/">返回工作台</a>
+      <a href="./desk.html">现场简报编辑台（原入口）</a>
+      <a href="./announce.html" aria-current="page">综合公告编辑台（新版）</a>
+      <a href="./notice.html" target="_blank" rel="noopener">综合公告对外页 ↗</a>
+    </nav>
+
+    <main>
+      <h1>综合公告编辑台<span class="sub">段落复用权限 · 多份本机简报选稿 · 自写提醒</span></h1>
+      <p class="lede">
+        这里按「源稿 + 段落」管理<b>单独的段落复用许可</b>：只有已获准的正文段落才能从多份本机简报选入综合公告。
+        撤回源稿 A 某段的许可后，对外页面实际收到的公开数据与 DOM 会立即移除归属于 A 的该段；
+        源稿 A 的独立地址与原编辑台中的原版内容不受影响。
+      </p>
+
+      <section class="card" id="permission-panel" aria-labelledby="perm-heading">
+        <h2 id="perm-heading">段落复用许可</h2>
+        <p class="hint" data-testid="permission-hint">
+          许可保存在源稿段落上，是独立于综合公告的复用授权。撤回只影响综合公告的复用展示与公开响应，不会删除源稿原文。
+        </p>
+        <div id="permission-rows" class="perm-rows" data-testid="permission-rows"></div>
+      </section>
+
+      <section class="card" aria-labelledby="doc-heading">
+        <h2 id="doc-heading">综合公告内容</h2>
+
+        <label class="field" for="announcement-title">
+          公告标题
+          <input id="announcement-title" type="text" data-testid="announcement-title" autocomplete="off" />
+        </label>
+        <label class="inline-check" for="announcement-published">
+          <input type="checkbox" id="announcement-published" data-testid="announcement-published" />
+          <span>对外发布（关闭后对外页显示未发布）</span>
+        </label>
+
+        <h3>已选段落（来源引用）与自写提醒</h3>
+        <div id="block-list" class="block-list" data-testid="block-list"></div>
+
+        <div class="picker-row">
+          <label class="field" for="reusable-picker">
+            从多份本机简报选取<b>已经获准复用</b>的正文
+            <select id="reusable-picker" data-testid="reusable-picker"></select>
+          </label>
+          <button id="add-reused" type="button" class="btn" data-testid="add-reused-paragraph">选入综合公告</button>
+        </div>
+
+        <div class="reminder-row-form">
+          <label class="field" for="reminder-text">
+            自写提醒（公告编辑自写，始终随公告对外展示；不是源稿复用段落）
+            <textarea id="reminder-text" rows="2" data-testid="reminder-text" placeholder="例如：雨后路滑，请保持车距，注意绕行。"></textarea>
+          </label>
+          <button id="save-reminder" type="button" class="btn btn-primary" data-testid="save-reminder">保存新提醒</button>
+        </div>
+
+        <div class="actions" style="margin-top:16px">
+          <button id="save-announcement" type="button" class="btn btn-primary" data-testid="save-announcement">保存公告</button>
+          <a class="btn" href="./notice.html" target="_blank" rel="noopener" data-testid="open-public-page">打开对外页面</a>
+          <span id="announce-status" class="status" role="status" data-testid="announce-status"></span>
+        </div>
+
+        <h3>编辑台实时预览（按当前许可计算，等同对外过滤规则）</h3>
+        <article id="announcement-preview" class="preview-article" aria-label="综合公告预览" data-testid="announcement-preview"></article>
+      </section>
+    </main>
+
+    <script type="module" src="./announce.js"></script>
+  </body>
+</html>

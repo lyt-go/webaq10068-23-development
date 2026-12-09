@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>源稿独立公告地址</title>
+    <link rel="stylesheet" href="./bulletin.css" />
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="站点导航">
+      <span class="brand">本机简报 · 独立地址</span>
+      <a href="/">返回工作台</a>
+      <a href="./desk.html">现场简报编辑台（原入口）</a>
+      <a href="./announce.html">综合公告编辑台（新版）</a>
+      <a href="./notice.html">综合公告对外页</a>
+    </nav>
+
+    <main class="public-wrap">
+      <div class="source-page-header">
+        <span id="source-badge" class="source-badge badge-generic" data-testid="source-page-badge">源稿</span>
+        <h1 id="brief-title" data-testid="brief-page-title">加载中…</h1>
+      </div>
+      <p id="brief-meta" class="public-meta" data-testid="brief-page-meta"></p>
+      <article id="source-brief" class="preview-article" aria-label="源稿原版正文" data-testid="source-brief"></article>
+      <p class="hint" id="brief-error" role="alert" data-testid="brief-error" hidden></p>
+
+      <footer class="public-footer">
+        本页是源稿自身的独立公告地址：综合公告撤回段落复用许可，只会移除综合公告中的复用展示，
+        不会删除或改写本页的原版内容；编辑备注仍保留在
+        <a href="./desk.html">原编辑台</a>。
+      </footer>
+    </main>
+
+    <script type="module" src="./brief.js"></script>
+  </body>
+</html>
